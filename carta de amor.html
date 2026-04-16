@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia Juntos ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b, #ff758c);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.seccion {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.activa {
+    display: flex;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+img {
+    width: 180px;
+    max-width: 80%;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 🌅 CARRUSEL FADE */
+.carrusel {
+    position: relative;
+    width: 180%;
+    max-width: 320px;
+    height: 260px;
+    margin-top: 20px;
+}
+
+.fade-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 4s ease-in-out;
+}
+
+.fade-img.activa {
+    opacity: 1;
+}
+
+/* Fade general */
+.fade {
+    animation: fade 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Corazones */
+.corazon {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: red;
+    transform: rotate(45deg);
+    animation: flotar 6s linear infinite;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.corazon::before { top: -8px; left: 0; }
+.corazon::after { left: -8px; top: 0; }
+
+@keyframes flotar {
+    0% { transform: translateY(100vh) rotate(45deg); opacity:1; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla 1 -->
+<div class="seccion activa fade">
+    <h1>💌 Tengo algo que enseñarte mi amor 💌</h1>
+    <p>Abre esta carta...</p>
+    <button onclick="siguiente()">Abrir ❤️</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="seccion fade">
+    <h2>❤️ Desde que dijiste que sí...</h2>
+
+    <h3 id="contador"></h3>
+
+    <p>Nuestras vidas cambiaron completamente desde ese momento💕</p>
+    <img src="1.jpeg">
+    <button onclick="siguiente()">👉</button>
+</div>
+
+<!-- Pantalla 3 (FADE CARRUSEL) -->
+<div class="seccion fade">
+    <h2>📸 Los momentos a tu lado son lo que más quiero en esta vida</h2>
+    <p>Cada recuerdo contigo es muy importante ❤️</p>
+    <p>Llevarte a los lugares que siempre quisiste visitar y crear recuerdos juntos es lo más hermoso del mundo</p>
+
+    <div class="carrusel">
+        <img class="fade-img activa" src="2.jpeg">
+        <img class="fade-img" src="3.jpeg">
+        <img class="fade-img" src="4.jpeg">
+        <img class="fade-img" src="7.jpeg">
+        <img class="fade-img" src="8.png">
+    </div>
+
+    <button onclick="siguiente()">👉</button>
+</div>
+
+<!-- Pantalla 4 -->
+<div class="seccion fade">
+    <h2>💖 Lo agradecido que estoy de que seas mi novia</h2>
+
+    <p id="texto-escribiendo"></p>
+
+    <img src="5.jpeg">
+    <button onclick="siguiente()">Final ❤️</button>
+</div>
+
+<!-- Final -->
+<div class="seccion fade">
+    <h1>Te amo muchísimo mi niña ❤️</h1>
+    <p>Y quiero seguir escribiendo esta historia contigo</p>
+    <p>Quiero todo contigo mi princesita ❤️</p>
+     <img src="6.jpeg">
+</div>
+
+<script>
+let actual = 0;
+const secciones = document.querySelectorAll(".seccion");
+
+function siguiente() {
+    secciones[actual].classList.remove("activa");
+    actual++;
+    secciones[actual].classList.add("activa");
+
+    if (actual === 3) {
+        escribirTexto();
+    }
+}
+
+/* CONTADOR */
+const fechaInicio = new Date("2025-09-20T19:00:00");
+
+function actualizarContador() {
+    const ahora = new Date();
+    let diferencia = ahora - fechaInicio;
+
+    let segundos = Math.floor(diferencia / 1000);
+    let minutos = Math.floor(segundos / 60);
+    let horas = Math.floor(minutos / 60);
+    let dias = Math.floor(horas / 24);
+
+    let meses = Math.floor(dias / 30);
+    dias = dias % 30;
+    horas = horas % 24;
+    minutos = minutos % 60;
+    segundos = segundos % 60;
+
+    document.getElementById("contador").innerHTML =
+        "⏳ Llevamos juntos:<br>" +
+        meses + " meses, " +
+        dias + " días, " +
+        horas + " horas, " +
+        minutos + " minutos, " +
+        segundos + " segundos ❤️";
+}
+
+setInterval(actualizarContador, 1000);
+
+/* TEXTO ANIMADO */
+const mensaje = "Mi amor, desde que llegaste a mi vida me has hecho muy feliz. Eres mi paz, mi alegría y lo más bonito que tengo. Te amo con todo mi corazón ❤️";
+
+let i = 0;
+
+function escribirTexto() {
+    const elemento = document.getElementById("texto-escribiendo");
+
+    if (i < mensaje.length) {
+        elemento.innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 50);
+    }
+}
+
+/* CARRUSEL FADE */
+let indexFade = 0;
+const imagenes = document.querySelectorAll(".fade-img");
+
+function cambiarImagen() {
+    imagenes[indexFade].classList.remove("activa");
+
+    indexFade++;
+    if (indexFade >= imagenes.length) {
+        indexFade = 0;
+    }
+
+    imagenes[indexFade].classList.add("activa");
+}
+
+setInterval(cambiarImagen, 5000);
+
+/* Corazones */
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.classList.add("corazon");
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 6000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
